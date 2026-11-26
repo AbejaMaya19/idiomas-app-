@@ -1,0 +1,7 @@
+{% extends 'academia/base.html' %}
+{% block title %}Acceso denegado{% endblock %}
+{% block content %}
+<h1>403 - Acceso denegado</h1>
+<p>No tiene permiso para realizar esta acción.</p>
+<a href="{% url 'idioma_list' %}" class="btn">Volver al inicio</a>
+{% endblock %}

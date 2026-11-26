@@ -1,0 +1,25 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<h1>Matrículas</h1>
+{% if perms.academia.add_matricula %}<a href="{% url 'matricula_create' %}" class="btn">+ Nueva matrícula</a>{% endif %}
+<table>
+  <tr><th>Estudiante</th><th>Curso</th><th>Estado</th><th>Fecha</th><th>Nota</th><th>Acciones</th></tr>
+  {% for matricula in matriculas %}
+  <tr>
+    <td><a href="{{ matricula.get_absolute_url }}">{{ matricula.estudiante }}</a></td>
+    <td><a href="{{ matricula.curso.get_absolute_url }}">{{ matricula.curso.titulo }}</a></td>
+    <td>{{ matricula.get_estado_display }}</td>
+    <td>{{ matricula.fecha_matricula|date:"d/m/Y" }}</td>
+    <td>{{ matricula.nota_final|default:"—" }}</td>
+    <td>
+      <a href="{{ matricula.get_absolute_url }}">Ver</a>
+      {% if user|puede_editar:matricula %}<a href="{% url 'matricula_update' matricula.pk %}">Editar</a>{% endif %}
+      {% if user|puede_borrar:matricula %}<a href="{% url 'matricula_delete' matricula.pk %}">Eliminar</a>{% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="6">No hay matrículas registradas.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

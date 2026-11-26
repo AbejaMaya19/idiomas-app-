@@ -1,0 +1,14 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}Matrícula{% endblock %}
+{% block content %}
+<h1>Matrícula de {{ matricula.estudiante }}</h1>
+<p><strong>Curso:</strong> <a href="{{ matricula.curso.get_absolute_url }}">{{ matricula.curso }}</a></p>
+<p><strong>Correo:</strong> {{ matricula.email_estudiante }}</p>
+<p><strong>Fecha:</strong> {{ matricula.fecha_matricula|date:"d/m/Y" }}</p>
+<p><strong>Estado:</strong> {{ matricula.get_estado_display }}</p>
+<p><strong>Nota final:</strong> {{ matricula.nota_final|default:"—" }}</p>
+{% if user|puede_editar:matricula %}<a href="{% url 'matricula_update' matricula.pk %}" class="btn">Editar</a>{% endif %}
+{% if user|puede_borrar:matricula %}<a href="{% url 'matricula_delete' matricula.pk %}" class="btn btn-danger">Eliminar</a>{% endif %}
+<a href="{% url 'matricula_list' %}" class="btn btn-sec">Volver</a>
+{% endblock %}

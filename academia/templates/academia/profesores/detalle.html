@@ -1,0 +1,21 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}{{ profesor }}{% endblock %}
+{% block content %}
+<h1>{{ profesor }}</h1>
+<p><strong>Correo:</strong> {{ profesor.email }}</p>
+<p><strong>Contratado:</strong> {{ profesor.fecha_contratacion }}</p>
+<h2>Idiomas que enseña</h2>
+<ul>
+  {% for idioma in profesor.idiomas.all %}<li><a href="{{ idioma.get_absolute_url }}">{{ idioma }}</a></li>
+  {% empty %}<li>Ninguno.</li>{% endfor %}
+</ul>
+<h2>Cursos a cargo</h2>
+<ul>
+  {% for curso in profesor.cursos.all %}<li><a href="{{ curso.get_absolute_url }}">{{ curso }}</a></li>
+  {% empty %}<li>Ninguno.</li>{% endfor %}
+</ul>
+{% if user|puede_editar:profesor %}<a href="{% url 'profesor_update' profesor.pk %}" class="btn">Editar</a>{% endif %}
+{% if user|puede_borrar:profesor %}<a href="{% url 'profesor_delete' profesor.pk %}" class="btn btn-danger">Eliminar</a>{% endif %}
+<a href="{% url 'profesor_list' %}" class="btn btn-sec">Volver</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'academia/base.html' %}
+{% block title %}Eliminar curso{% endblock %}
+{% block content %}
+<h1>Eliminar curso</h1>
+<p>¿Seguro que desea eliminar <strong>{{ curso }}</strong>? Esta acción no se puede deshacer.</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+  <a href="{% url 'curso_detail' curso.pk %}" class="btn btn-sec">Cancelar</a>
+</form>
+{% endblock %}

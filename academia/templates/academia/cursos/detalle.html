@@ -1,0 +1,24 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}{{ curso.titulo }}{% endblock %}
+{% block content %}
+<h1>{{ curso.titulo }}</h1>
+<p><strong>Idioma:</strong> <a href="{{ curso.idioma.get_absolute_url }}">{{ curso.idioma }}</a></p>
+<p><strong>Profesor:</strong>
+  {% if curso.profesor %}<a href="{{ curso.profesor.get_absolute_url }}">{{ curso.profesor }}</a>{% else %}Sin asignar{% endif %}</p>
+<p><strong>Nivel:</strong> {{ curso.get_nivel_display }}</p>
+<p><strong>Precio:</strong> ${{ curso.precio }}</p>
+<p><strong>Inicio:</strong> {{ curso.fecha_inicio|date:"d/m/Y" }}</p>
+<p><strong>Descripción:</strong> {{ curso.descripcion|default:"—" }}</p>
+<p><strong>Creado por:</strong> {{ curso.creado_por|default:"—" }}</p>
+
+<h2>Matrículas</h2>
+<ul>
+  {% for m in curso.matriculas.all %}<li><a href="{{ m.get_absolute_url }}">{{ m.estudiante }}</a> ({{ m.get_estado_display }})</li>
+  {% empty %}<li>Sin matrículas.</li>{% endfor %}
+</ul>
+
+{% if user|puede_editar:curso %}<a href="{% url 'curso_update' curso.pk %}" class="btn">Editar</a>{% endif %}
+{% if user|puede_borrar:curso %}<a href="{% url 'curso_delete' curso.pk %}" class="btn btn-danger">Eliminar</a>{% endif %}
+<a href="{% url 'curso_list' %}" class="btn btn-sec">Volver</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<h1>Cursos</h1>
+{% if perms.academia.add_curso %}<a href="{% url 'curso_create' %}" class="btn">+ Nuevo curso</a>{% endif %}
+<table>
+  <tr><th>Título</th><th>Idioma</th><th>Nivel</th><th>Profesor</th><th>Precio</th><th>Inicio</th><th>Acciones</th></tr>
+  {% for curso in cursos %}
+  <tr>
+    <td><a href="{{ curso.get_absolute_url }}">{{ curso.titulo }}</a></td>
+    <td><a href="{{ curso.idioma.get_absolute_url }}">{{ curso.idioma.nombre }}</a></td>
+    <td>{{ curso.get_nivel_display }}</td>
+    <td>{% if curso.profesor %}<a href="{{ curso.profesor.get_absolute_url }}">{{ curso.profesor }}</a>{% else %}—{% endif %}</td>
+    <td>${{ curso.precio }}</td>
+    <td>{{ curso.fecha_inicio|date:"d/m/Y" }}</td>
+    <td>
+      <a href="{{ curso.get_absolute_url }}">Ver</a>
+      {% if user|puede_editar:curso %}<a href="{% url 'curso_update' curso.pk %}">Editar</a>{% endif %}
+      {% if user|puede_borrar:curso %}<a href="{% url 'curso_delete' curso.pk %}">Eliminar</a>{% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="7">No hay cursos registrados.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

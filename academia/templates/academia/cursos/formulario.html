@@ -1,0 +1,11 @@
+{% extends 'academia/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">Guardar</button>
+  <a href="{% url 'curso_list' %}" class="btn btn-sec">Cancelar</a>
+</form>
+{% endblock %}

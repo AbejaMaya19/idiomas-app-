@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Academia de Idiomas{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'academia/css/estilos.css' %}">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="{% url 'inicio' %}">Academia de Idiomas</a>
+  <div class="links">
+    <a href="{% url 'idioma_list' %}">Idiomas</a>
+    <a href="{% url 'profesor_list' %}">Profesores</a>
+    <a href="{% url 'curso_list' %}">Cursos</a>
+    <a href="{% url 'matricula_list' %}">Matrículas</a>
+  </div>
+  <div class="auth">
+    {% if user.is_authenticated %}
+      <span>Hola, {{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sec">Salir</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Entrar</a>
+      <a href="{% url 'registro' %}">Registrarse</a>
+    {% endif %}
+  </div>
+</nav>
+<main class="container">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

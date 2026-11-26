@@ -1,0 +1,24 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}Idiomas{% endblock %}
+{% block content %}
+<h1>Idiomas</h1>
+{% if perms.academia.add_idioma %}<a href="{% url 'idioma_create' %}" class="btn">+ Nuevo idioma</a>{% endif %}
+<table>
+  <tr><th>Nombre</th><th>Código</th><th>Dificultad</th><th>Cursos</th><th>Acciones</th></tr>
+  {% for idioma in idiomas %}
+  <tr>
+    <td><a href="{{ idioma.get_absolute_url }}">{{ idioma.nombre }}</a></td>
+    <td>{{ idioma.codigo }}</td>
+    <td>{{ idioma.get_dificultad_display }}</td>
+    <td>{{ idioma.cursos.count }}</td>
+    <td>
+      <a href="{{ idioma.get_absolute_url }}">Ver</a>
+      {% if user|puede_editar:idioma %}<a href="{% url 'idioma_update' idioma.pk %}">Editar</a>{% endif %}
+      {% if user|puede_borrar:idioma %}<a href="{% url 'idioma_delete' idioma.pk %}">Eliminar</a>{% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="5">No hay idiomas registrados.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

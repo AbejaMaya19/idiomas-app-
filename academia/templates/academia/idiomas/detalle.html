@@ -1,0 +1,24 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}{{ idioma.nombre }}{% endblock %}
+{% block content %}
+<h1>{{ idioma.nombre }} ({{ idioma.codigo }})</h1>
+<p><strong>Dificultad:</strong> {{ idioma.get_dificultad_display }}</p>
+<p><strong>Descripción:</strong> {{ idioma.descripcion|default:"—" }}</p>
+<p><strong>Registrado:</strong> {{ idioma.fecha_registro }} por {{ idioma.creado_por|default:"—" }}</p>
+
+<h2>Cursos de este idioma</h2>
+<ul>
+  {% for curso in idioma.cursos.all %}<li><a href="{{ curso.get_absolute_url }}">{{ curso }}</a></li>
+  {% empty %}<li>Sin cursos.</li>{% endfor %}
+</ul>
+<h2>Profesores que lo enseñan</h2>
+<ul>
+  {% for profesor in idioma.profesores.all %}<li><a href="{{ profesor.get_absolute_url }}">{{ profesor }}</a></li>
+  {% empty %}<li>Sin profesores.</li>{% endfor %}
+</ul>
+
+{% if user|puede_editar:idioma %}<a href="{% url 'idioma_update' idioma.pk %}" class="btn">Editar</a>{% endif %}
+{% if user|puede_borrar:idioma %}<a href="{% url 'idioma_delete' idioma.pk %}" class="btn btn-danger">Eliminar</a>{% endif %}
+<a href="{% url 'idioma_list' %}" class="btn btn-sec">Volver</a>
+{% endblock %}

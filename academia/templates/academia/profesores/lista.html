@@ -1,0 +1,23 @@
+{% extends 'academia/base.html' %}
+{% load academia_tags %}
+{% block title %}Profesores{% endblock %}
+{% block content %}
+<h1>Profesores</h1>
+{% if perms.academia.add_profesor %}<a href="{% url 'profesor_create' %}" class="btn">+ Nuevo profesor</a>{% endif %}
+<table>
+  <tr><th>Nombre</th><th>Correo</th><th>Idiomas</th><th>Acciones</th></tr>
+  {% for profesor in profesores %}
+  <tr>
+    <td><a href="{{ profesor.get_absolute_url }}">{{ profesor }}</a></td>
+    <td>{{ profesor.email }}</td>
+    <td>{% for i in profesor.idiomas.all %}{{ i.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+    <td>
+      <a href="{{ profesor.get_absolute_url }}">Ver</a>
+      {% if user|puede_editar:profesor %}<a href="{% url 'profesor_update' profesor.pk %}">Editar</a>{% endif %}
+      {% if user|puede_borrar:profesor %}<a href="{% url 'profesor_delete' profesor.pk %}">Eliminar</a>{% endif %}
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="4">No hay profesores registrados.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
